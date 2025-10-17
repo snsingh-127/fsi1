@@ -1,0 +1,25 @@
+const express = require('express');
+const cors = require('cors');
+
+const app = express();
+const port = 5000;
+
+app.use(cors());
+app.use(express.json());
+
+const products = [
+  { id: 1, name: 'Laptop', price: 1200 },
+  { id: 2, name: 'Mouse', price: 25 },
+  { id: 3, name: 'Keyboard', price: 45 },
+  { id: 4, name: 'Monitor', price: 300 },
+  { id: 5, name: 'Webcam', price: 60 },
+  { id: 6, name: 'Headphones', price: 75 },
+];
+
+app.get('/api/products', (req, res) => {
+  res.json(products);
+});
+
+app.listen(port, () => {
+  console.log(`Server is running on http://localhost:${port}`);
+});
